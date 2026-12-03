@@ -1,0 +1,15 @@
+Natural Language Processing basics
+
+Tokenization splits raw text into smaller units called tokens, usually words or sub-words. It is normally the first step of any NLP pipeline.
+
+Stemming and lemmatization: Stemming chops word endings with simple rules, so "running" and "runs" become "run", but it can produce non-words. Lemmatization uses a dictionary and the word's part of speech to return a proper base form called the lemma, for example "better" becomes "good".
+
+Stop words are very common words such as "the" and "is" that carry little meaning for tasks like search and are often removed.
+
+TF-IDF scores a word by how often it appears in a document (term frequency) multiplied by how rare it is across all documents (inverse document frequency). Words that are frequent in one document but rare overall get high scores, which makes TF-IDF useful for search and keyword extraction.
+
+Word embeddings such as Word2Vec represent each word as a dense vector so that words used in similar contexts, like "king" and "queen", have similar vectors. Unlike one-hot encoding, embeddings are small and capture meaning.
+
+Transformers use a mechanism called self-attention, which lets every token look at every other token in the sentence to decide which ones matter. BERT is a transformer encoder that reads text in both directions and is pre-trained by predicting masked words. GPT is a decoder model that generates text one token at a time.
+
+Named entity recognition (NER) finds and labels names of people, organizations, places and dates in text. Sentiment analysis classifies text as positive, negative or neutral.

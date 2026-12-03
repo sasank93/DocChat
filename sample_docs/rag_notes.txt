@@ -1,0 +1,11 @@
+Retrieval-Augmented Generation (RAG) combines a search step with a language model. Instead of relying only on what the model memorised during training, the system first retrieves relevant passages from a document collection and gives them to the model as context.
+
+Chunking: Documents are split into chunks of roughly 800 characters. Neighbouring chunks share an overlap of about 150 characters so that a sentence near a boundary is not lost.
+
+Embeddings: An embedding model converts each chunk into a vector of numbers. Chunks with similar meaning have vectors that point in similar directions, which is measured with cosine similarity.
+
+Vector store: FAISS stores the vectors and finds the nearest ones to a question vector very quickly. The top k chunks are passed to the model.
+
+Hallucination: A model can invent facts when it lacks information. RAG reduces hallucination by instructing the model to answer only from the retrieved context and to say it does not know when the answer is missing.
+
+Evaluation: Retrieval quality is measured with hit rate, which is the share of test questions where a correct chunk appears in the top k results.

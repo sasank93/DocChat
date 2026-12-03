@@ -1,0 +1,33 @@
+[
+  {"question": "Why do neighbouring chunks overlap?", "keyword": "overlap"},
+  {"question": "How is similarity between vectors measured?", "keyword": "cosine"},
+  {"question": "Which library stores the vectors and finds the nearest ones?", "keyword": "FAISS"},
+  {"question": "How does RAG reduce hallucination?", "keyword": "retrieved context"},
+  {"question": "What is hit rate?", "keyword": "hit rate"},
+  {"question": "How large are the chunks the documents are split into?", "keyword": "800 characters"},
+
+  {"question": "What is tokenization?", "keyword": "Tokenization splits"},
+  {"question": "What is the difference between stemming and lemmatization?", "keyword": "Lemmatization uses"},
+  {"question": "What are stop words?", "keyword": "Stop words are"},
+  {"question": "How does TF-IDF score a word?", "keyword": "inverse document frequency"},
+  {"question": "What do word embeddings like Word2Vec represent?", "keyword": "Word2Vec"},
+  {"question": "What is self-attention in transformers?", "keyword": "self-attention"},
+  {"question": "How is BERT pre-trained?", "keyword": "masked"},
+  {"question": "What does named entity recognition do?", "keyword": "Named entity recognition"},
+  {"question": "What does sentiment analysis do?", "keyword": "Sentiment analysis"},
+
+  {"question": "What is the test set used for?", "keyword": "only once"},
+  {"question": "How should time series data be split?", "keyword": "time order"},
+  {"question": "What are the signs of overfitting?", "keyword": "training accuracy"},
+  {"question": "How does cross-validation work?", "keyword": "k folds"},
+  {"question": "What is precision?", "keyword": "Precision is"},
+  {"question": "What is the F1 score?", "keyword": "harmonic mean"},
+  {"question": "Why can accuracy be misleading?", "keyword": "imbalanced"},
+  {"question": "What does a confusion matrix count?", "keyword": "false negatives"},
+  {"question": "What is data leakage?", "keyword": "leaks into training"},
+
+  {"question": "What is the capital of France?", "answerable": false},
+  {"question": "Who won the cricket world cup?", "answerable": false},
+  {"question": "How do I bake a chocolate cake?", "answerable": false},
+  {"question": "What is the price of Bitcoin today?", "answerable": false}
+]

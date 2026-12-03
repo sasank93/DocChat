@@ -1,0 +1,17 @@
+DocChat - full project
+======================
+rag_chatbot files are in this folder (app.py, rag/, tests/, sample_docs/ ...).
+nltk_chatbots/ holds the two earlier NLTK chatbots (chatbot.py = rule-based, advanced_chatbot.py + intents.json = intent classifier).
+
+Run the RAG app (Windows PowerShell, Python 3.10-3.12):
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+  pip install -r requirements.txt
+  streamlit run app.py
+
+Run the NLTK chatbots:
+  pip install nltk
+  python nltk_chatbots\chatbot.py
+  python nltk_chatbots\advanced_chatbot.py --demo
+
+Read README.md for modes (free / local model / Ollama / Claude), evaluation, tests, Docker and deployment.

@@ -1,0 +1,15 @@
+Evaluating machine learning models
+
+Train, validation and test sets: The training set is used to fit the model, the validation set is used to tune hyperparameters, and the test set is used only once at the end to estimate performance on unseen data. For time series data the split must respect time order, so the model never trains on the future.
+
+Overfitting happens when a model memorises the training data and performs much worse on new data. Signs include very high training accuracy but low test accuracy. Regularization, more data, and early stopping help reduce it.
+
+Cross-validation splits the data into k folds, trains on k minus one folds and tests on the remaining fold, and repeats so every fold is used for testing once. It gives a more reliable estimate than a single split.
+
+Precision is the share of predicted positives that are truly positive. Recall is the share of actual positives that the model finds. The F1 score is the harmonic mean of precision and recall.
+
+Accuracy can be misleading on imbalanced data. If only 1 percent of transactions are fraud, a model that always predicts "not fraud" is 99 percent accurate but useless. In such cases, use precision, recall or the area under the ROC curve (AUC).
+
+A confusion matrix is a table that counts true positives, false positives, true negatives and false negatives, and it is the basis of most classification metrics.
+
+Data leakage occurs when information from the test set leaks into training, for example by scaling the data before splitting. It makes results look better than they will be in production.

@@ -1,0 +1,114 @@
+{
+  "fallback": [
+    "I'm not sure I understood that. Could you rephrase it?",
+    "Hmm, I don't have an answer for that yet. Try asking another way.",
+    "Sorry, that's outside what I know right now."
+  ],
+  "empathy": [
+    "That sounds rough, I'm sorry you're dealing with that.",
+    "I'm sorry to hear that.",
+    "That sounds hard. I'm here to chat if it helps."
+  ],
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "hey there", "good morning", "good evening", "good afternoon", "greetings", "howdy"],
+      "responses": ["Hello {name}! How can I help?", "Hey {name}! What's on your mind?", "Hi {name}, good to see you."]
+    },
+    {
+      "tag": "how_are_you",
+      "patterns": ["how are you", "how are you doing", "how is it going", "how do you do", "how have you been", "how's everything"],
+      "responses": ["I'm doing well, thanks for asking! How about you?", "All good on my side. How are you?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you later", "i have to go", "talk to you later", "quit", "exit", "see you", "good night"],
+      "responses": ["Goodbye {name}! Take care.", "See you later, {name}!", "Bye! Come back any time."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "thanks a lot", "thank you so much", "i appreciate it", "cheers", "many thanks"],
+      "responses": ["You're welcome!", "Happy to help!", "Anytime!"]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": ["who are you", "what is your name", "what are you", "tell me about yourself", "are you a robot", "are you a bot", "what should i call you"],
+      "responses": ["I'm Nova, a chatbot built with Python and NLTK.", "My name is Nova. I'm a small NLP chatbot."]
+    },
+    {
+      "tag": "capabilities",
+      "patterns": ["what can you do", "how can you help me", "help", "what are your features", "what do you know", "can you help me", "what skills do you have"],
+      "responses": ["I can chat, tell the time and date, do simple math, tell jokes, and remember your name. Try 'what is 12 times 7' or 'tell me a joke'."]
+    },
+    {
+      "tag": "set_name",
+      "action": "remember_name",
+      "patterns": ["my name is {name}", "call me {name}", "you can call me {name}", "my name's {name}", "the name is {name}"],
+      "responses": ["Nice to meet you, {name}!"]
+    },
+    {
+      "tag": "get_name",
+      "action": "recall_name",
+      "patterns": ["what is my name", "do you know my name", "who am i", "do you remember my name", "what's my name", "say my name"],
+      "responses": ["I don't know your name yet. Tell me with 'my name is ...'."]
+    },
+    {
+      "tag": "time",
+      "action": "time",
+      "patterns": ["what time is it", "tell me the time", "current time", "what is the time now", "do you have the time", "what's the time"],
+      "responses": ["I can't read the clock right now."]
+    },
+    {
+      "tag": "date",
+      "action": "date",
+      "patterns": ["what is the date today", "what day is it", "today's date", "what is today", "tell me the date", "what's the date"],
+      "responses": ["I can't read the calendar right now."]
+    },
+    {
+      "tag": "math",
+      "action": "calc",
+      "patterns": [
+        "what is 12 plus 7", "calculate 5 times 9", "8 minus 3", "how much is 20 divided by 4",
+        "solve 2 power 8", "compute 3 plus 4 times 2", "what is 15 + 27", "9 * 9", "100 / 8", "what's 50 - 18",
+        "can you do math", "can you calculate things"
+      ],
+      "responses": ["Give me an expression like '12 times 7' or '(3 + 4) * 2'."]
+    },
+    {
+      "tag": "joke",
+      "patterns": ["tell me a joke", "make me laugh", "say something funny", "got any jokes", "i want a joke", "another joke", "do you know any jokes"],
+      "responses": [
+        "Why do programmers prefer dark mode? Because light attracts bugs.",
+        "I told my computer I needed a break. It said: no problem, I'll go to sleep.",
+        "Why was the Python developer broke? Too many classes, not enough objects of value.",
+        "There are 10 kinds of people: those who understand binary and those who don't."
+      ],
+      "suggest_follow_up": "Want another one?"
+    },
+    {
+      "tag": "affirm",
+      "follow_up": {"joke": "joke"},
+      "patterns": ["yes", "yeah", "sure", "ok", "okay", "yep", "please do", "go ahead", "why not", "yes please"],
+      "responses": ["Great! What would you like to talk about?", "Alright. What's next?"]
+    },
+    {
+      "tag": "negate",
+      "patterns": ["no", "nope", "not really", "no thanks", "nah", "maybe later"],
+      "responses": ["No problem.", "Okay, just let me know if you need anything."]
+    },
+    {
+      "tag": "feeling_negative",
+      "patterns": ["i feel sad", "i am stressed", "i am not feeling well", "i am so tired", "i feel lonely", "i am anxious", "i had a bad day", "i feel terrible", "i am upset"],
+      "responses": [
+        "I'm sorry you're feeling that way. Do you want to talk about what happened?",
+        "That sounds tough. I'm listening if you want to share more.",
+        "Thanks for telling me. Taking a short break or talking to someone you trust can help."
+      ]
+    },
+    {
+      "tag": "feeling_positive",
+      "patterns": ["i feel great", "i am so happy", "i am excited", "i had a good day", "i feel awesome", "i am doing well", "i am feeling good"],
+      "responses": ["That's great to hear!", "Nice, glad you're feeling good!", "Love that. What made your day good?"]
+    }
+  ]
+}

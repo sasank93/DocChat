@@ -1,0 +1,2 @@
+chunk_size,strategy,mode,rerank,chunks,k,hit_rate,mrr,abstention
+800,fixed,hybrid,False,8,4,1.0,1.0,1.0

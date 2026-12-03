@@ -1,0 +1,3 @@
+# Optional: FAISS speeds up vector search for very large collections (100k+ chunks).
+# Without it the app uses exact NumPy search, which returns identical results.
+faiss-cpu>=1.8
