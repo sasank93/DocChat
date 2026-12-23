@@ -15,11 +15,13 @@ Search modes
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+import requests
 
 from .bm25 import BM25
 from .chunking import Chunk
@@ -47,12 +49,52 @@ class Hit:
     rerank: float | None = None  # cross-encoder score, if re-ranking was used
 
 
+def _embed_gemini(texts: list[str], model: str, dim: int, api_key: str, batch_size: int = 50) -> np.ndarray:
+    """Embed texts via Gemini REST API (lightweight alternative to local PyTorch models)."""
+    if not api_key:
+        raise RuntimeError("EMBEDDING_PROVIDER=gemini requires GEMINI_API_KEY to be set.")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:batchEmbedContents"
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+    all_vecs: list[list[float]] = []
+    for start in range(0, len(texts), batch_size):
+        batch = texts[start : start + batch_size]
+        payload = {
+            "requests": [
+                {
+                    "model": f"models/{model}",
+                    "content": {"parts": [{"text": t}]},
+                    "outputDimensionality": dim,
+                }
+                for t in batch
+            ]
+        }
+        r = requests.post(url, headers=headers, json=payload, timeout=60)
+        r.raise_for_status()
+        data = r.json()
+        all_vecs.extend(item["values"] for item in data["embeddings"])
+    arr = np.asarray(all_vecs, dtype="float32")
+    norms = np.linalg.norm(arr, axis=1, keepdims=True)
+    return arr / np.maximum(norms, 1e-12)
+
+
 class VectorStore:
     def __init__(self, index_dir: str = "index", model_name: str = DEFAULT_MODEL, embedder=None):
         """`embedder(texts) -> normalised float array` can replace the real model (tests)."""
         self.dir = Path(index_dir)
-        self.model_name = model_name
         self._embedder = embedder
+        self._use_gemini = (
+            embedder is None
+            and model_name == DEFAULT_MODEL
+            and os.getenv("EMBEDDING_PROVIDER", "").strip().lower() == "gemini"
+        )
+        if self._use_gemini:
+            self.gemini_embed_model = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001").strip()
+            self.gemini_embed_dim = int(os.getenv("GEMINI_EMBED_DIM", "768"))
+            self.model_name = f"gemini:{self.gemini_embed_model}:{self.gemini_embed_dim}"
+        else:
+            self.gemini_embed_model = ""
+            self.gemini_embed_dim = 0
+            self.model_name = model_name
         self.chunks: list[Chunk] = []
         self.embeddings: np.ndarray | None = None
         self.index = None  # FAISS index when faiss is installed, else numpy search is used
@@ -63,6 +105,9 @@ class VectorStore:
     def embed(self, texts: list[str]) -> np.ndarray:
         if self._embedder is not None:
             return np.asarray(self._embedder(texts), dtype="float32")
+        if self._use_gemini:
+            api_key = os.getenv("GEMINI_API_KEY", "").strip()
+            return _embed_gemini(texts, self.gemini_embed_model, self.gemini_embed_dim, api_key)
         vecs = _load_model(self.model_name).encode(
             texts, normalize_embeddings=True, batch_size=32, show_progress_bar=False
         )

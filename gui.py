@@ -40,6 +40,8 @@ from features import (
 )
 
 ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
+load_dotenv()
 COLLECTION = "default"
 pipe = RAGPipeline(index_dir=library.path_for(COLLECTION), collection=COLLECTION)
 notes_mgr = NotesManager(library.path_for(COLLECTION))
@@ -4056,8 +4058,13 @@ async def handle_session_detail(request):
     return web.json_response(loaded)
 
 
+async def handle_health(request):
+    return web.json_response({"status": "ok"})
+
+
 def create_app():
     app = web.Application(client_max_size=1024 * 1024 * 50)
+    app.router.add_get("/health", handle_health)
     # Route / to the new DocChat landing page
     app.router.add_get("/", handle_landing)
     app.router.add_get("/landing", handle_landing)
@@ -4088,16 +4095,20 @@ def create_app():
 
 
 def main():
-    port = 5000
-    url = f"http://127.0.0.1:{port}"
-    print(f" ✓  DocChat ready!", flush=True)
+    port = int(os.environ.get("PORT", "5000"))
+    is_cloud = "PORT" in os.environ or os.environ.get("NO_BROWSER") == "1"
+    host = os.environ.get("HOST", "0.0.0.0" if is_cloud else "127.0.0.1")
+    display_host = "127.0.0.1" if host == "0.0.0.0" else host
+    url = f"http://{display_host}:{port}"
+    print(f" ✓  DocChat ready on {host}:{port}", flush=True)
     print(f" 🌐  Landing Page: {url}/", flush=True)
     print(f" 🤖  Workspace:    {url}/app", flush=True)
-    print(f" 🚀  Opening browser now...\n", flush=True)
-    # Automatically open / in browser as required
-    webbrowser.open(url)
+    if not is_cloud:
+        print(f" 🚀  Opening browser now...\n", flush=True)
+        # Automatically open / in browser when running locally
+        webbrowser.open(url)
     app = create_app()
-    web.run_app(app, host="127.0.0.1", port=port)
+    web.run_app(app, host=host, port=port)
 
 
 if __name__ == "__main__":
