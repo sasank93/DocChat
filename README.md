@@ -1,5 +1,7 @@
 # DocChat (aiohttp)
 
+**Live Demo:** [https://docchat-9pab.onrender.com/](https://docchat-9pab.onrender.com/) · [Open Workspace](https://docchat-9pab.onrender.com/app)
+
 NotebookLM-style document intelligence web app built with pure Python (`aiohttp`), hybrid RAG search, inline citations, study studio, and Audio Overview podcasts.
 
 ## Routes
